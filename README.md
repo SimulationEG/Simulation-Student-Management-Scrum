@@ -35,25 +35,28 @@ backlog/sprint-1-seed.json
 
 ## Quick start (instructor)
 
-1. Install [GitHub CLI](https://cli.github.com/) and authenticate:
+1. Install [GitHub CLI](https://cli.github.com/) and authenticate (scopes: `repo`, `project`, and `read:org` if org-owned):
    ```powershell
    gh auth login
+   gh auth refresh -s repo,project,read:org
    ```
-   Required scopes: `repo`, `project`, and `read:org` if the project is org-owned.
 
-2. Create / push this repository (example under a Simulation org or user):
+2. From this folder, create the **Simulation**-named remote repository (pick your Simulation org or user):
    ```powershell
-   gh repo create Simulation-Student-Management-Scrum --public --source=. --remote=origin --push
+   # Example — replace SimulationEG with your Simulation org/user login
+   gh repo create SimulationEG/Simulation-Student-Management-Scrum --public --source=. --remote=origin --push
+   gh repo edit --add-topic simulation --add-topic scrum --add-topic agile --add-topic training --add-topic github-projects
    ```
 
-3. Run the setup script from the repo root:
+3. Run the setup script:
    ```powershell
    .\scripts\setup-github-project.ps1
    ```
 
-4. Open the GitHub Project and confirm views: Product Backlog, Current Sprint, Team Work, Bugs, Roadmap.
+4. Open the GitHub Project and create the five views (listed in [docs/agile/README.md](docs/agile/README.md)).
 
 5. Follow [docs/agile/instructor-guide.md](docs/agile/instructor-guide.md).
+
 
 ## Student path
 
