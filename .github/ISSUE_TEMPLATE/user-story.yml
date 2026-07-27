@@ -1,0 +1,97 @@
+name: User Story
+description: A user need and its business value, ready to refine and estimate.
+title: "[Story]: "
+labels: ["user-story"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write from the perspective of the person who receives value.
+  - type: textarea
+    id: user-story
+    attributes:
+      label: User story
+      description: Fill in the template below.
+      value: |
+        As a [type of user],
+        I want [goal],
+        so that [business value].
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Extra context, constraints, and examples.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria (Given / When / Then)
+      description: Conditions that must be true for this story to meet expected behavior.
+      value: |
+        ```gherkin
+        Given …
+        When …
+        Then …
+
+        Given …
+        When …
+        Then …
+        ```
+    validations:
+      required: true
+  - type: dropdown
+    id: story-points
+    attributes:
+      label: Story points
+      options:
+        - "1"
+        - "2"
+        - "3"
+        - "5"
+        - "8"
+        - "13"
+        - "Not estimated"
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - Critical
+        - High
+        - Medium
+        - Low
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Other stories, APIs, environments, or people this depends on.
+      placeholder: Depends on #12 (Register a new account)
+  - type: textarea
+    id: technical-notes
+    attributes:
+      label: Technical notes
+      description: Hints for Developers — not a fixed implementation contract.
+  - type: textarea
+    id: ui-api-impact
+    attributes:
+      label: UI / API impact
+      description: Screens, endpoints, contracts, or none.
+  - type: checkboxes
+    id: dod
+    attributes:
+      label: Definition of Done checklist
+      options:
+        - label: Acceptance criteria satisfied
+        - label: Code reviewed via Pull Request
+        - label: Unit / integration tests added or updated as needed
+        - label: No critical defects known
+        - label: Merged to the main branch
+        - label: Demoable for Sprint Review
+        - label: Documentation updated when required

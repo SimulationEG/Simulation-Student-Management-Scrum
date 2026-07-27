@@ -1,0 +1,28 @@
+# OS generated
+.DS_Store
+Thumbs.db
+
+# IDE
+.vs/
+.idea/
+*.user
+*.suo
+
+# Build
+bin/
+obj/
+out/
+dist/
+node_modules/
+
+# Env / secrets
+.env
+.env.*
+*.pfx
+
+# Logs
+*.log
+
+# Python
+__pycache__/
+*.pyc

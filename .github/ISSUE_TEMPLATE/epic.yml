@@ -1,0 +1,61 @@
+name: Epic
+description: Large body of product work that will be broken into user stories.
+title: "[Epic]: "
+labels: ["epic"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use an Epic when the work is too large for one Sprint-sized item.
+        Link related User Stories after they are created.
+  - type: textarea
+    id: business-objective
+    attributes:
+      label: Business objective
+      description: What business outcome should this Epic achieve?
+      placeholder: Enable the school to manage student records in one system…
+    validations:
+      required: true
+  - type: textarea
+    id: problem-statement
+    attributes:
+      label: Problem statement
+      description: What problem exists today?
+      placeholder: Staff track students in spreadsheets; data is duplicated and outdated…
+    validations:
+      required: true
+  - type: textarea
+    id: expected-value
+    attributes:
+      label: Expected value
+      description: Who benefits and how?
+    validations:
+      required: true
+  - type: textarea
+    id: included-stories
+    attributes:
+      label: Included user stories
+      description: List planned stories (titles or issue links).
+      placeholder: |
+        - Register a new account
+        - Log in
+        - …
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: Explicitly list what this Epic will NOT include.
+    validations:
+      required: true
+  - type: textarea
+    id: success-criteria
+    attributes:
+      label: Success criteria
+      description: How will we know the Epic delivered value?
+      placeholder: |
+        - [ ] Receptionists can …
+        - [ ] Metrics show …
+    validations:
+      required: true

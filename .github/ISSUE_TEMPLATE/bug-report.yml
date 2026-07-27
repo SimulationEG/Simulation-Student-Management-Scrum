@@ -1,0 +1,76 @@
+name: Bug report
+description: Something does not behave as expected.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - Local development
+        - Shared staging
+        - Production-like demo
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: preconditions
+    attributes:
+      label: Preconditions
+      description: State of the system before the bug happens.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots or logs
+      description: Paste logs or drag images here.
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - Critical — blocks core flow
+        - High — major feature broken
+        - Medium — workaround exists
+        - Low — cosmetic or minor
+    validations:
+      required: true
+  - type: textarea
+    id: possible-cause
+    attributes:
+      label: Possible cause
+      description: Optional hypothesis.
+  - type: dropdown
+    id: regression
+    attributes:
+      label: Regression status
+      options:
+        - New bug
+        - Regression (worked before)
+        - Unknown
+    validations:
+      required: true

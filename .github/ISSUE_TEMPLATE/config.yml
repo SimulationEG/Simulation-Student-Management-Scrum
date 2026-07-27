@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Agile documentation
+    url: https://github.com/OWNER/REPO/blob/main/docs/agile/README.md
+    about: Start here for vision, backlog, DoR, DoD, and Scrum events (update OWNER/REPO after push).
+  - name: Student workflow
+    url: https://github.com/OWNER/REPO/blob/main/docs/agile/student-workflow.md
+    about: How to pick work, open PRs, and move cards on the board.

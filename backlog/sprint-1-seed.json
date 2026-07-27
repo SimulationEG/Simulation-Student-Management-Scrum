@@ -1,0 +1,368 @@
+{
+  "projectName": "Student Management System - Scrum Training",
+  "sprint1": {
+    "name": "Sprint 1",
+    "goal": "Users can create an account and log in successfully.",
+    "capacityPoints": 20
+  },
+  "labels": [
+    { "name": "epic", "color": "6F42C1", "description": "Epic work item" },
+    { "name": "user-story", "color": "0E8A16", "description": "User story" },
+    { "name": "task", "color": "1D76DB", "description": "Technical task" },
+    { "name": "bug", "color": "D73A4A", "description": "Bug" },
+    { "name": "technical-debt", "color": "FBCA04", "description": "Technical debt" },
+    { "name": "frontend", "color": "BFD4F2", "description": "Frontend team" },
+    { "name": "backend", "color": "C2E0C6", "description": "Backend team" },
+    { "name": "testing", "color": "F9D0C4", "description": "Testing team" },
+    { "name": "devops", "color": "D4C5F9", "description": "DevOps team" },
+    { "name": "priority-critical", "color": "B60205", "description": "Critical priority" },
+    { "name": "priority-high", "color": "D93F0B", "description": "High priority" },
+    { "name": "priority-medium", "color": "FBCA04", "description": "Medium priority" },
+    { "name": "priority-low", "color": "0E8A16", "description": "Low priority" },
+    { "name": "sprint-ready", "color": "5319E7", "description": "Ready for sprint planning" },
+    { "name": "blocked", "color": "000000", "description": "Blocked work" }
+  ],
+  "epics": [
+    {
+      "key": "E1",
+      "title": "[Epic]: User Management",
+      "labels": ["epic", "priority-critical"],
+      "body": "## Business objective\nLet people access the Student Management System safely.\n\n## Problem statement\nWithout authenticated accounts, student and course features cannot be secured or audited.\n\n## Expected value\nUsers can register, sign in, and manage basic identity so the rest of the product can trust who is acting.\n\n## Included user stories\n- Register a new account\n- Log in\n- Log out\n- Reset password\n- Manage user profile\n- Basic account validation\n\n## Out of scope\n- Social login providers\n- Multi-factor authentication (later)\n- Role-based admin console\n\n## Success criteria\n- [ ] A new user can register with valid data\n- [ ] A registered user can log in and reach a protected home area\n- [ ] Invalid credentials are rejected with clear feedback"
+    },
+    {
+      "key": "E2",
+      "title": "[Epic]: Student Management",
+      "labels": ["epic", "priority-high"],
+      "body": "## Business objective\nMaintain accurate student records in one system.\n\n## Problem statement\nStudent data lives in spreadsheets and becomes inconsistent.\n\n## Expected value\nStaff can add, edit, view, search, and delete student records reliably.\n\n## Included user stories\n- Add a student\n- Edit a student\n- View student details\n- Search students\n- Delete a student\n\n## Out of scope\n- Document uploads\n- Government ID verification\n\n## Success criteria\n- [ ] Staff can create and find a student in under one minute\n- [ ] Updates are visible immediately to authorized users"
+    },
+    {
+      "key": "E3",
+      "title": "[Epic]: Course Management",
+      "labels": ["epic", "priority-high"],
+      "body": "## Business objective\nKeep an up-to-date course catalog with instructors.\n\n## Problem statement\nCourse information is incomplete and hard to maintain.\n\n## Expected value\nStaff can add, edit, assign instructors, view, and archive courses.\n\n## Included user stories\n- Add a course\n- Edit a course\n- Assign an instructor\n- View course details\n- Archive a course\n\n## Out of scope\n- Full curriculum authoring\n- Video lessons\n\n## Success criteria\n- [ ] A course can be created and assigned an instructor\n- [ ] Archived courses no longer appear in active enrollment lists"
+    },
+    {
+      "key": "E4",
+      "title": "[Epic]: Enrollment",
+      "labels": ["epic", "priority-medium"],
+      "body": "## Business objective\nConnect students to courses.\n\n## Problem statement\nEnrollment is tracked manually and errors are common.\n\n## Expected value\nStaff can enroll, cancel, and view enrollments from student or course perspectives.\n\n## Included user stories\n- Enroll a student in a course\n- Cancel enrollment\n- View student enrollments\n- View course students\n\n## Out of scope\n- Waitlists\n- Payment collection\n\n## Success criteria\n- [ ] Enrollment appears on both student and course views\n- [ ] Cancellation removes the relationship without deleting master data"
+    },
+    {
+      "key": "E5",
+      "title": "[Epic]: Reporting",
+      "labels": ["epic", "priority-medium"],
+      "body": "## Business objective\nGive managers visibility without spreadsheets.\n\n## Problem statement\nStatistics require manual counting.\n\n## Expected value\nSimple student and enrollment statistics plus export.\n\n## Included user stories\n- View student statistics\n- View course enrollment statistics\n- Export student data\n\n## Out of scope\n- Custom BI dashboards\n- Real-time streaming analytics\n\n## Success criteria\n- [ ] Managers can view counts without exporting first\n- [ ] Export produces a usable file for offline review"
+    }
+  ],
+  "stories": [
+    {
+      "key": "S1",
+      "epicKey": "E1",
+      "title": "[Story]: Register a new account",
+      "priority": "Critical",
+      "points": 5,
+      "sprint1": true,
+      "labels": ["user-story", "priority-critical", "sprint-ready"],
+      "body": "## User story\nAs a new user,\nI want to register a new account,\nso that I can access the Student Management System.\n\n## Description\nAllow a visitor to create an account with email, full name, and password. Prevent duplicate emails.\n\n## Acceptance criteria (Given / When / Then)\n```gherkin\nGiven I am on the registration page\nWhen I submit a valid name, unique email, and strong password\nThen my account is created and I see a success confirmation\n\nGiven an email is already registered\nWhen I try to register with that email\nThen I see a clear validation error and no duplicate account is created\n\nGiven required fields are missing\nWhen I submit the form\nThen the system blocks submission and highlights the missing fields\n```\n\n## Story points\n5\n\n## Priority\nCritical\n\n## Dependencies\nNone for Sprint 1 foundation.\n\n## Technical notes\nHash passwords. Never store plain text. Validate email format server-side.\n\n## UI / API impact\nUI: Register page/form. API: POST /api/auth/register (contract to be agreed in tasks).\n\n## Definition of Done checklist\n- [ ] Acceptance criteria satisfied\n- [ ] Code reviewed via Pull Request\n- [ ] Tests added/updated\n- [ ] Merged to main\n- [ ] Demoable"
+    },
+    {
+      "key": "S2",
+      "epicKey": "E1",
+      "title": "[Story]: Log in",
+      "priority": "Critical",
+      "points": 5,
+      "sprint1": true,
+      "labels": ["user-story", "priority-critical", "sprint-ready"],
+      "body": "## User story\nAs a registered user,\nI want to log in,\nso that I can use protected features of the system.\n\n## Description\nAuthenticate with email and password and establish a session or token for subsequent requests.\n\n## Acceptance criteria (Given / When / Then)\n```gherkin\nGiven I have a registered account\nWhen I submit correct email and password\nThen I am authenticated and redirected to the home area\n\nGiven I enter an incorrect password\nWhen I submit the login form\nThen I see an authentication error and remain logged out\n\nGiven I am not registered\nWhen I try to log in\nThen access is denied without revealing whether the email exists (safe messaging)\n```\n\n## Story points\n5\n\n## Priority\nCritical\n\n## Dependencies\nRegister a new account (# related)\n\n## Technical notes\nPrefer standard auth cookie or JWT approach agreed by the team.\n\n## UI / API impact\nUI: Login page. API: POST /api/auth/login.\n\n## Definition of Done checklist\n- [ ] Acceptance criteria satisfied\n- [ ] PR reviewed\n- [ ] Tests added\n- [ ] Demoable with Register flow"
+    },
+    {
+      "key": "S3",
+      "epicKey": "E1",
+      "title": "[Story]: Basic account validation",
+      "priority": "High",
+      "points": 3,
+      "sprint1": true,
+      "labels": ["user-story", "priority-high", "sprint-ready"],
+      "body": "## User story\nAs a new user,\nI want clear validation when my registration data is invalid,\nso that I can correct mistakes before creating an account.\n\n## Description\nShared validation rules for email format, password strength, and required fields on register (and reusable on login where relevant).\n\n## Acceptance criteria (Given / When / Then)\n```gherkin\nGiven I enter an invalid email format\nWhen I submit registration\nThen I see a specific email format error\n\nGiven my password is shorter than the minimum length\nWhen I submit registration\nThen I see a password strength/length error\n\nGiven client-side validation is bypassed\nWhen invalid data reaches the API\nThen the API rejects it with consistent error messages\n```\n\n## Story points\n3\n\n## Priority\nHigh\n\n## Dependencies\nWorks with Register a new account.\n\n## Technical notes\nKeep rules consistent between UI and API.\n\n## UI / API impact\nShared validators; API error payload shape.\n\n## Definition of Done checklist\n- [ ] AC satisfied\n- [ ] Tests for valid/invalid cases\n- [ ] Demoable with Register"
+    },
+    {
+      "key": "S4",
+      "epicKey": "E1",
+      "title": "[Story]: Log out",
+      "priority": "Medium",
+      "points": 2,
+      "sprint1": false,
+      "labels": ["user-story", "priority-medium"],
+      "body": "## User story\nAs a logged-in user,\nI want to log out,\nso that my session cannot be reused on a shared computer.\n\n## Description\nEnd the authenticated session and return to a public page.\n\n## Acceptance criteria (Given / When / Then)\n```gherkin\nGiven I am logged in\nWhen I choose Log out\nThen my session ends and protected pages require login again\n```\n\n## Story points\n2\n\n## Priority\nMedium\n\n## Dependencies\nLog in\n\n## Technical notes\nInvalidate server session / clear auth cookie.\n\n## UI / API impact\nLogout control; POST /api/auth/logout\n\n## Definition of Done checklist\n- [ ] AC satisfied\n- [ ] Reviewed and merged"
+    },
+    {
+      "key": "S5",
+      "epicKey": "E1",
+      "title": "[Story]: Reset password",
+      "priority": "Medium",
+      "points": 8,
+      "sprint1": false,
+      "labels": ["user-story", "priority-medium"],
+      "body": "## User story\nAs a registered user,\nI want to reset my password,\nso that I can regain access if I forget it.\n\n## Description\nRequest a reset link/token and set a new password securely.\n\n## Acceptance criteria (Given / When / Then)\n```gherkin\nGiven I have a registered email\nWhen I request a password reset\nThen I receive instructions to set a new password (or see a safe generic message)\n\nGiven I have a valid reset token\nWhen I submit a new strong password\nThen I can log in with the new password and the token cannot be reused\n```\n\n## Story points\n8\n\n## Priority\nMedium\n\n## Dependencies\nEmail capability may require a Spike.\n\n## Technical notes\nTime-limited tokens; never log tokens.\n\n## UI / API impact\nForgot password + reset pages; related API endpoints.\n\n## Definition of Done checklist\n- [ ] AC satisfied\n- [ ] Security review of token handling"
+    },
+    {
+      "key": "S6",
+      "epicKey": "E1",
+      "title": "[Story]: Manage user profile",
+      "priority": "Medium",
+      "points": 5,
+      "sprint1": false,
+      "labels": ["user-story", "priority-medium"],
+      "body": "## User story\nAs a logged-in user,\nI want to manage my profile,\nso that my display name and contact details stay accurate.\n\n## Description\nView and update basic profile fields (name; email change may be restricted).\n\n## Acceptance criteria (Given / When / Then)\n```gherkin\nGiven I am logged in\nWhen I open my profile\nThen I see my current details\n\nGiven I change my display name to a valid value\nWhen I save\nThen the new name is shown on my next visit\n```\n\n## Story points\n5\n\n## Priority\nMedium\n\n## Dependencies\nLog in\n\n## Technical notes\nAuthorize updates to the authenticated user only.\n\n## UI / API impact\nProfile page; GET/PUT profile API.\n\n## Definition of Done checklist\n- [ ] AC satisfied\n- [ ] Authorization tests"
+    },
+    {
+      "key": "S7",
+      "epicKey": "E2",
+      "title": "[Story]: Add a student",
+      "priority": "High",
+      "points": 5,
+      "sprint1": false,
+      "labels": ["user-story", "priority-high"],
+      "body": "## User story\nAs a school administrator,\nI want to add a student,\nso that the student exists in the system for enrollment.\n\n## Acceptance criteria (Given / When / Then)\n```gherkin\nGiven I am authorized\nWhen I submit valid student details\nThen the student is saved and visible in the student list\n```\n\n## Story points\n5\n\n## Priority\nHigh"
+    },
+    {
+      "key": "S8",
+      "epicKey": "E2",
+      "title": "[Story]: Edit a student",
+      "priority": "High",
+      "points": 5,
+      "sprint1": false,
+      "labels": ["user-story", "priority-high"],
+      "body": "## User story\nAs a school administrator,\nI want to edit a student,\nso that corrections are reflected immediately.\n\n## Acceptance criteria (Given / When / Then)\n```gherkin\nGiven an existing student\nWhen I update allowed fields and save\nThen the details page shows the new values\n```\n\n## Story points\n5\n\n## Priority\nHigh"
+    },
+    {
+      "key": "S9",
+      "epicKey": "E2",
+      "title": "[Story]: View student details",
+      "priority": "High",
+      "points": 3,
+      "sprint1": false,
+      "labels": ["user-story", "priority-high"],
+      "body": "## User story\nAs a school administrator,\nI want to view student details,\nso that I can verify identity and contact information.\n\n## Acceptance criteria (Given / When / Then)\n```gherkin\nGiven an existing student\nWhen I open the student details page\nThen I see the student's key fields\n```\n\n## Story points\n3\n\n## Priority\nHigh"
+    },
+    {
+      "key": "S10",
+      "epicKey": "E2",
+      "title": "[Story]: Search students",
+      "priority": "Medium",
+      "points": 5,
+      "sprint1": false,
+      "labels": ["user-story", "priority-medium"],
+      "body": "## User story\nAs a school administrator,\nI want to search students,\nso that I can find a record without scrolling the full list.\n\n## Acceptance criteria (Given / When / Then)\n```gherkin\nGiven multiple students exist\nWhen I search by name or student number\nThen matching students are listed\n```\n\n## Story points\n5\n\n## Priority\nMedium"
+    },
+    {
+      "key": "S11",
+      "epicKey": "E2",
+      "title": "[Story]: Delete a student",
+      "priority": "Medium",
+      "points": 3,
+      "sprint1": false,
+      "labels": ["user-story", "priority-medium"],
+      "body": "## User story\nAs a school administrator,\nI want to delete a student,\nso that obsolete records do not clutter the system.\n\n## Acceptance criteria (Given / When / Then)\n```gherkin\nGiven an existing student without blocking constraints\nWhen I confirm deletion\nThen the student no longer appears in active search results\n```\n\n## Story points\n3\n\n## Priority\nMedium"
+    },
+    {
+      "key": "S12",
+      "epicKey": "E3",
+      "title": "[Story]: Add a course",
+      "priority": "High",
+      "points": 5,
+      "sprint1": false,
+      "labels": ["user-story", "priority-high"],
+      "body": "## User story\nAs an academic coordinator,\nI want to add a course,\nso that students can later enroll in it.\n\n## Acceptance criteria (Given / When / Then)\n```gherkin\nGiven I am authorized\nWhen I create a course with required fields\nThen it appears in the course catalog\n```\n\n## Story points\n5\n\n## Priority\nHigh"
+    },
+    {
+      "key": "S13",
+      "epicKey": "E3",
+      "title": "[Story]: Edit a course",
+      "priority": "High",
+      "points": 3,
+      "sprint1": false,
+      "labels": ["user-story", "priority-high"],
+      "body": "## User story\nAs an academic coordinator,\nI want to edit a course,\nso that catalog information stays accurate.\n\n## Acceptance criteria (Given / When / Then)\n```gherkin\nGiven an existing course\nWhen I change its title or credits and save\nThen the course details show the updates\n```\n\n## Story points\n3\n\n## Priority\nHigh"
+    },
+    {
+      "key": "S14",
+      "epicKey": "E3",
+      "title": "[Story]: Assign an instructor",
+      "priority": "Medium",
+      "points": 5,
+      "sprint1": false,
+      "labels": ["user-story", "priority-medium"],
+      "body": "## User story\nAs an academic coordinator,\nI want to assign an instructor to a course,\nso that students know who teaches it.\n\n## Acceptance criteria (Given / When / Then)\n```gherkin\nGiven a course and an instructor user\nWhen I assign the instructor\nThen the course details show the instructor\n```\n\n## Story points\n5\n\n## Priority\nMedium"
+    },
+    {
+      "key": "S15",
+      "epicKey": "E3",
+      "title": "[Story]: View course details",
+      "priority": "Medium",
+      "points": 3,
+      "sprint1": false,
+      "labels": ["user-story", "priority-medium"],
+      "body": "## User story\nAs a staff member,\nI want to view course details,\nso that I can confirm schedule and instructor information.\n\n## Acceptance criteria (Given / When / Then)\n```gherkin\nGiven an existing course\nWhen I open course details\nThen I see key course fields\n```\n\n## Story points\n3\n\n## Priority\nMedium"
+    },
+    {
+      "key": "S16",
+      "epicKey": "E3",
+      "title": "[Story]: Archive a course",
+      "priority": "Low",
+      "points": 3,
+      "sprint1": false,
+      "labels": ["user-story", "priority-low"],
+      "body": "## User story\nAs an academic coordinator,\nI want to archive a course,\nso that inactive courses leave the active catalog.\n\n## Acceptance criteria (Given / When / Then)\n```gherkin\nGiven an active course\nWhen I archive it\nThen it no longer appears in active enrollment lists\n```\n\n## Story points\n3\n\n## Priority\nLow"
+    },
+    {
+      "key": "S17",
+      "epicKey": "E4",
+      "title": "[Story]: Enroll a student in a course",
+      "priority": "High",
+      "points": 8,
+      "sprint1": false,
+      "labels": ["user-story", "priority-high"],
+      "body": "## User story\nAs a registrar,\nI want to enroll a student in a course,\nso that the student is officially registered.\n\n## Acceptance criteria (Given / When / Then)\n```gherkin\nGiven a student and an active course\nWhen I enroll the student\nThen the enrollment appears on student and course views\n```\n\n## Story points\n8\n\n## Priority\nHigh"
+    },
+    {
+      "key": "S18",
+      "epicKey": "E4",
+      "title": "[Story]: Cancel enrollment",
+      "priority": "Medium",
+      "points": 3,
+      "sprint1": false,
+      "labels": ["user-story", "priority-medium"],
+      "body": "## User story\nAs a registrar,\nI want to cancel an enrollment,\nso that dropped students are removed from the course roster.\n\n## Acceptance criteria (Given / When / Then)\n```gherkin\nGiven an existing enrollment\nWhen I cancel it\nThen the student is removed from the course roster\n```\n\n## Story points\n3\n\n## Priority\nMedium"
+    },
+    {
+      "key": "S19",
+      "epicKey": "E4",
+      "title": "[Story]: View student enrollments",
+      "priority": "Medium",
+      "points": 3,
+      "sprint1": false,
+      "labels": ["user-story", "priority-medium"],
+      "body": "## User story\nAs a registrar,\nI want to view a student's enrollments,\nso that I can advise the student on their course load.\n\n## Acceptance criteria (Given / When / Then)\n```gherkin\nGiven a student with enrollments\nWhen I open the student enrollments view\nThen I see the list of courses\n```\n\n## Story points\n3\n\n## Priority\nMedium"
+    },
+    {
+      "key": "S20",
+      "epicKey": "E4",
+      "title": "[Story]: View course students",
+      "priority": "Medium",
+      "points": 3,
+      "sprint1": false,
+      "labels": ["user-story", "priority-medium"],
+      "body": "## User story\nAs an instructor,\nI want to view students in my course,\nso that I know who is enrolled.\n\n## Acceptance criteria (Given / When / Then)\n```gherkin\nGiven a course with enrollments\nWhen I open the course roster\nThen I see enrolled students\n```\n\n## Story points\n3\n\n## Priority\nMedium"
+    },
+    {
+      "key": "S21",
+      "epicKey": "E5",
+      "title": "[Story]: View student statistics",
+      "priority": "Medium",
+      "points": 5,
+      "sprint1": false,
+      "labels": ["user-story", "priority-medium"],
+      "body": "## User story\nAs a school manager,\nI want to view student statistics,\nso that I can understand headcount at a glance.\n\n## Acceptance criteria (Given / When / Then)\n```gherkin\nGiven students exist in the system\nWhen I open student statistics\nThen I see total counts relevant to the school\n```\n\n## Story points\n5\n\n## Priority\nMedium"
+    },
+    {
+      "key": "S22",
+      "epicKey": "E5",
+      "title": "[Story]: View course enrollment statistics",
+      "priority": "Medium",
+      "points": 5,
+      "sprint1": false,
+      "labels": ["user-story", "priority-medium"],
+      "body": "## User story\nAs a school manager,\nI want to view course enrollment statistics,\nso that I can see which courses are filling up.\n\n## Acceptance criteria (Given / When / Then)\n```gherkin\nGiven courses with enrollments\nWhen I open enrollment statistics\nThen I see counts per course or summary totals\n```\n\n## Story points\n5\n\n## Priority\nMedium"
+    },
+    {
+      "key": "S23",
+      "epicKey": "E5",
+      "title": "[Story]: Export student data",
+      "priority": "Low",
+      "points": 8,
+      "sprint1": false,
+      "labels": ["user-story", "priority-low"],
+      "body": "## User story\nAs a school manager,\nI want to export student data,\nso that I can share reports offline.\n\n## Acceptance criteria (Given / When / Then)\n```gherkin\nGiven students exist\nWhen I export student data\nThen I receive a downloadable file with the expected columns\n```\n\n## Story points\n8\n\n## Priority\nLow"
+    }
+  ],
+  "tasks": [
+    {
+      "parentStoryKey": "S1",
+      "title": "[Task]: Frontend — Registration form UI",
+      "labels": ["task", "frontend"],
+      "team": "Frontend",
+      "body": "## Parent user story\nRegister a new account\n\n## Technical objective\nBuild the registration form (name, email, password, confirm password) with client-side hints.\n\n## Implementation notes\nMatch team UI conventions; disable submit while request is in flight.\n\n## Expected result\nUser can fill and submit the form; validation messages render.\n\n## Testing requirements\nManual UI check; component test if available.\n\n## Estimated effort\nM (half day)\n\n## Team\nFrontend"
+    },
+    {
+      "parentStoryKey": "S1",
+      "title": "[Task]: Backend — Register API endpoint",
+      "labels": ["task", "backend"],
+      "team": "Backend",
+      "body": "## Parent user story\nRegister a new account\n\n## Technical objective\nImplement POST register endpoint with password hashing and duplicate-email protection.\n\n## Implementation notes\nReturn consistent error codes; never return password hashes.\n\n## Expected result\nValid payload creates a user; duplicates are rejected.\n\n## Testing requirements\nAPI/integration tests for success and duplicate email.\n\n## Estimated effort\nL (1 day)\n\n## Team\nBackend"
+    },
+    {
+      "parentStoryKey": "S1",
+      "title": "[Task]: Database — Users table migration",
+      "labels": ["task", "backend"],
+      "team": "Backend",
+      "body": "## Parent user story\nRegister a new account\n\n## Technical objective\nCreate users table (id, email unique, name, password hash, timestamps).\n\n## Implementation notes\nAdd migration; seed nothing sensitive.\n\n## Expected result\nMigration applies cleanly on empty database.\n\n## Testing requirements\nMigration up/down smoke test.\n\n## Estimated effort\nS (1–2 hours)\n\n## Team\nBackend"
+    },
+    {
+      "parentStoryKey": "S1",
+      "title": "[Task]: Testing — Registration acceptance tests",
+      "labels": ["task", "testing"],
+      "team": "Testing",
+      "body": "## Parent user story\nRegister a new account\n\n## Technical objective\nCover Given/When/Then cases for happy path and duplicate email.\n\n## Implementation notes\nPrefer API tests first; add UI smoke if time allows.\n\n## Expected result\nFailing tests exist before merge if AC broken.\n\n## Testing requirements\nAutomated tests in CI or local test project.\n\n## Estimated effort\nM (half day)\n\n## Team\nTesting"
+    },
+    {
+      "parentStoryKey": "S2",
+      "title": "[Task]: Frontend — Login page UI",
+      "labels": ["task", "frontend"],
+      "team": "Frontend",
+      "body": "## Parent user story\nLog in\n\n## Technical objective\nBuild login form and handle success/error states.\n\n## Implementation notes\nStore auth token/cookie per team decision.\n\n## Expected result\nSuccessful login navigates to home; failures show message.\n\n## Testing requirements\nManual + optional component test.\n\n## Estimated effort\nM (half day)\n\n## Team\nFrontend"
+    },
+    {
+      "parentStoryKey": "S2",
+      "title": "[Task]: Backend — Login API and session/token",
+      "labels": ["task", "backend"],
+      "team": "Backend",
+      "body": "## Parent user story\nLog in\n\n## Technical objective\nAuthenticate credentials and issue session/token.\n\n## Implementation notes\nConstant-time compare where applicable; generic error messages.\n\n## Expected result\nValid users authenticate; invalid users are rejected.\n\n## Testing requirements\nAPI tests for success/failure.\n\n## Estimated effort\nL (1 day)\n\n## Team\nBackend"
+    },
+    {
+      "parentStoryKey": "S2",
+      "title": "[Task]: Testing — Login acceptance tests",
+      "labels": ["task", "testing"],
+      "team": "Testing",
+      "body": "## Parent user story\nLog in\n\n## Technical objective\nAutomate AC for correct and incorrect credentials.\n\n## Implementation notes\nReuse registered user fixture from Register tests.\n\n## Expected result\nTests document the login contract.\n\n## Testing requirements\nAutomated API or E2E smoke.\n\n## Estimated effort\nS (1–2 hours)\n\n## Team\nTesting"
+    },
+    {
+      "parentStoryKey": "S3",
+      "title": "[Task]: Frontend — Shared validation messages",
+      "labels": ["task", "frontend"],
+      "team": "Frontend",
+      "body": "## Parent user story\nBasic account validation\n\n## Technical objective\nShow field-level validation for email and password rules.\n\n## Implementation notes\nAlign copy with API errors.\n\n## Expected result\nInvalid forms cannot submit; messages are specific.\n\n## Testing requirements\nUI checklist against AC.\n\n## Estimated effort\nS (1–2 hours)\n\n## Team\nFrontend"
+    },
+    {
+      "parentStoryKey": "S3",
+      "title": "[Task]: Backend — Validation rules on register/login",
+      "labels": ["task", "backend"],
+      "team": "Backend",
+      "body": "## Parent user story\nBasic account validation\n\n## Technical objective\nEnforce email format and password policy server-side.\n\n## Implementation notes\nSingle validation module reused by endpoints.\n\n## Expected result\nBypassing UI still fails validation.\n\n## Testing requirements\nUnit tests for rule matrix.\n\n## Estimated effort\nM (half day)\n\n## Team\nBackend"
+    },
+    {
+      "parentStoryKey": "S3",
+      "title": "[Task]: Testing — Validation matrix",
+      "labels": ["task", "testing"],
+      "team": "Testing",
+      "body": "## Parent user story\nBasic account validation\n\n## Technical objective\nTable-driven tests for invalid email/password combinations.\n\n## Implementation notes\nKeep cases readable for Sprint Review.\n\n## Expected result\nAC cases mapped to automated checks.\n\n## Testing requirements\nUnit/API tests.\n\n## Estimated effort\nS (1–2 hours)\n\n## Team\nTesting"
+    },
+    {
+      "parentStoryKey": "S1",
+      "title": "[Task]: DevOps — Local run instructions for auth spike",
+      "labels": ["task", "devops"],
+      "team": "DevOps",
+      "body": "## Parent user story\nRegister a new account\n\n## Technical objective\nDocument how students run DB + API + UI locally for Sprint 1 demos.\n\n## Implementation notes\nUpdate README with minimal steps; no secrets in git.\n\n## Expected result\nA new clone can start the stack following README.\n\n## Testing requirements\nPeer follows instructions on a clean machine/folder.\n\n## Estimated effort\nS (1–2 hours)\n\n## Team\nDevOps"
+    }
+  ]
+}
