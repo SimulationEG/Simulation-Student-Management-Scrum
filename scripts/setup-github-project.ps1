@@ -74,7 +74,8 @@ function Invoke-GraphQl {
     )
     $payload = @{ query = $Query; variables = $Variables } | ConvertTo-Json -Depth 20 -Compress
     $tmp = [System.IO.Path]::GetTempFileName()
-    Set-Content -Path $tmp -Value $payload -Encoding utf8
+    # UTF-8 without BOM — BOM breaks gh api graphql --input
+    [System.IO.File]::WriteAllText($tmp, $payload, [System.Text.UTF8Encoding]::new($false))
     try {
         $result = gh api graphql --input $tmp 2>&1
         if ($LASTEXITCODE -ne 0) {
@@ -161,7 +162,15 @@ function Ensure-SingleSelectField {
         return $existing
     }
     Write-Info "Creating field: $FieldName"
-    $optPayload = @($Options | ForEach-Object { @{ name = $_ } })
+    $colors = @("BLUE", "GREEN", "YELLOW", "ORANGE", "RED", "PURPLE", "GRAY", "PINK")
+    $optPayload = @()
+    for ($i = 0; $i -lt $Options.Count; $i++) {
+        $optPayload += @{
+            name        = $Options[$i]
+            color       = $colors[$i % $colors.Count]
+            description = $Options[$i]
+        }
+    }
     $m = 'mutation($projectId:ID!,$name:String!,$options:[ProjectV2SingleSelectFieldOptionInput!]!){ createProjectV2Field(input:{projectId:$projectId,dataType:SINGLE_SELECT,name:$name,singleSelectOptions:$options}){ projectV2Field{ ... on ProjectV2SingleSelectField{ id name options{ id name } } } } }'
     $data = Invoke-GraphQl -Query $m -Variables @{ projectId = $ProjectId; name = $FieldName; options = $optPayload }
     return $data.createProjectV2Field.projectV2Field
@@ -350,7 +359,7 @@ query($id:ID!){
 # -------------------- main --------------------
 
 Write-Host ""
-Write-Host "=== Simulation Scrum Training — GitHub Project Setup ===" -ForegroundColor White
+Write-Host "=== Simulation Scrum Training - GitHub Project Setup ===" -ForegroundColor White
 Write-Host ""
 
 Assert-Gh
@@ -383,7 +392,7 @@ $seed = Get-Content $SeedPath -Raw -Encoding utf8 | ConvertFrom-Json
 Write-Ok "Loaded seed: $SeedPath"
 
 # Labels
-Write-Info "Ensuring labels…"
+Write-Info "Ensuring labels..."
 foreach ($l in $seed.labels) {
     Ensure-Label -Name $l.name -Color $l.color -Description $l.description
 }
@@ -396,7 +405,7 @@ if ($existingProjects.Count -gt 0) {
     Write-Ok "Project exists: $($project.url)"
 }
 else {
-    Write-Info "Creating project '$ProjectTitle'…"
+    Write-Info "Creating project '$ProjectTitle'..."
     $project = New-Project -OwnerId $ownerId -Title $ProjectTitle
     Write-Ok "Created project: $($project.url)"
 }
@@ -459,24 +468,24 @@ $goalField = Get-FieldByName "Sprint Goal"
 $sprintField = Get-FieldByName "Sprint"
 
 Write-Warn "Create these Project VIEWS manually once (API view creation is limited):"
-Write-Host "  1) Product Backlog — Table — group Work Item Type — sort Priority"
-Write-Host "  2) Current Sprint — Board — filter current iteration — group Status"
-Write-Host "  3) Team Work — Board — group Team"
-Write-Host "  4) Bugs — Table — filter Work Item Type = Bug"
-Write-Host "  5) Roadmap — Roadmap — group by Epic (or parent issue links)"
+Write-Host "  1) Product Backlog - Table - group Work Item Type - sort Priority"
+Write-Host "  2) Current Sprint - Board - filter current iteration - group Status"
+Write-Host "  3) Team Work - Board - group Team"
+Write-Host "  4) Bugs - Table - filter Work Item Type = Bug"
+Write-Host "  5) Roadmap - Roadmap - group by Epic (or parent issue links)"
 
 # Issues
 $existingTitles = Get-ExistingIssueTitles
 $issueMap = @{}  # key -> number
 
-Write-Info "Creating Epics…"
+Write-Info "Creating Epics..."
 foreach ($e in $seed.epics) {
     $num = New-IssueIfMissing -Title $e.title -Body $e.body -Labels @($e.labels) -ExistingTitles $existingTitles
     $issueMap[$e.key] = $num
     $existingTitles += $e.title
 }
 
-Write-Info "Creating User Stories…"
+Write-Info "Creating User Stories..."
 foreach ($s in $seed.stories) {
     $body = $s.body
     if ($s.epicKey -and $issueMap.ContainsKey($s.epicKey)) {
@@ -487,7 +496,7 @@ foreach ($s in $seed.stories) {
     $existingTitles += $s.title
 }
 
-Write-Info "Creating Sprint 1 Tasks…"
+Write-Info "Creating Sprint 1 Tasks..."
 foreach ($t in $seed.tasks) {
     $body = $t.body
     if ($t.parentStoryKey -and $issueMap.ContainsKey($t.parentStoryKey)) {
@@ -504,7 +513,7 @@ foreach ($t in $seed.tasks) {
 }
 
 # Add to project + set fields
-Write-Info "Adding issues to project and setting fields…"
+Write-Info "Adding issues to project and setting fields..."
 $ownerRepo = $repo.NameWithOwner.Split('/')
 $ownerName = $ownerRepo[0]
 $repoName = $ownerRepo[1]
